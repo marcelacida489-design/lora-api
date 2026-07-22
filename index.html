@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Monitor LoRa</title>
+
+    <style>
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background:#202124;
+            color:white;
+            text-align:center;
+            margin-top:60px;
+        }
+
+        .card{
+            width:300px;
+            margin:auto;
+            background:#2d2f33;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 0 15px rgba(0,0,0,.3);
+        }
+
+        h1{
+            margin-bottom:30px;
+        }
+
+        h2{
+            color:#00d4ff;
+            margin:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>📡 Monitor LoRa</h1>
+
+    <h2 id="contador">Contador: --</h2>
+
+    <h2 id="rssi">RSSI: -- dBm</h2>
+
+</div>
+
+<script>
+
+async function atualizar(){
+
+    try{
+
+        const resposta = await fetch("/dados");
+
+        const dados = await resposta.json();
+
+        document.getElementById("contador").innerHTML =
+            "Contador: " + dados.contador;
+
+        document.getElementById("rssi").innerHTML =
+            "RSSI: " + dados.rssi + " dBm";
+
+    }
+
+    catch(erro){
+
+        console.log(erro);
+
+    }
+
+}
+
+setInterval(atualizar,1000);
+
+atualizar();
+
+</script>
+
+</body>
+
+</html>
